@@ -1,4 +1,4 @@
-# Lab 02: Building a Secure 2-Tier Web Application
+# Building a Secure 2-Tier Web Application
 
 ## Overview
 
