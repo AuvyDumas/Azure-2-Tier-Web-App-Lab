@@ -48,6 +48,8 @@ I created a virtual network named `vnet-lab02` in East US, in a new resource gro
 - **`snet-web`:** `10.0.1.0/24`
 - **`snet-db`:** `10.0.2.0/24`
 
+![The vnet-lab02 virtual network showing the snet-web and snet-db subnets](vnet-subnets.png)
+
 ### 2. Deployed the web server
 
 I created a virtual machine with these settings:
@@ -61,6 +63,8 @@ I created a virtual machine with these settings:
 - **Public inbound ports:** HTTP (80) and SSH (22)
 - **Subnet:** `snet-web`
 - **Public IP:** New (Standard)
+
+![The vm-web-01 overview page showing it running in vnet-lab02/snet-web with a public IP](vm-web-overview.png)
 
 ### 3. Deployed the database server
 
@@ -76,6 +80,8 @@ I created a second virtual machine with these settings:
 - **Virtual network:** `vnet-lab02`
 - **Subnet:** `snet-db`
 - **Public IP:** None, so the server isn't reachable from the internet
+
+![The vm-db-01 overview page showing it running in vnet-lab02/snet-db with no public IP](vm-db-overview.png)
 
 ### 4. Validated connectivity
 
@@ -96,6 +102,8 @@ Because `vm-db-01` has no public IP, I couldn't connect to it from my own comput
 
 4. I received replies, which confirmed that the two servers can communicate inside the virtual network. I stopped the ping with `Ctrl + C`.
 
+![Terminal inside vm-web-01 showing ping replies from 10.0.2.4 with 0% packet loss](ping-test.png)
+
 ### 5. Configured the Network Security Group
 
 On the Networking tab of `vm-db-01`, I opened its Network Security Group and added an inbound security rule to allow traffic from the web subnet:
@@ -113,6 +121,8 @@ On the Networking tab of `vm-db-01`, I opened its Network Security Group and add
 | Name | `Allow-Web-Subnet` |
 
 `vm-db-01` has no public IP, so internet traffic couldn't reach it already. This rule explicitly allows traffic from the web subnet.
+
+![The Allow-Web-Subnet inbound rule on vm-db-01-nsg](nsg-rule.png)
 
 ## Common Issues
 
