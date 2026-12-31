@@ -130,3 +130,56 @@ On the Networking tab of `vm-db-01`, I opened its Network Security Group and add
 |---|---|
 | Ping fails | Both VMs must be in the same virtual network, and `vm-db-01` must be in the `snet-db` subnet |
 | Can't SSH into `vm-db-01` from my computer | This is expected, since the server has no public IP. I'd have to connect to `vm-web-01` first and connect to the database server from there |
+
+## Clean Up
+ 
+Delete the lab resources when you're finished so they don't keep generating charges. All of them are in one resource group, so you only need to delete that group.
+  
+1. In the Azure Portal, search for **Resource groups**.
+2. Select `rg-lab02-auvy` and review the resource list to confirm it holds only lab resources.
+3. Select **Delete resource group**.
+4. Type `rg-lab02-auvy` to confirm, then select **Delete**.
+5. When the deletion notification appears, refresh the **Resource groups** list and confirm the group is gone.
+ 
+Or use the Azure CLI:
+ 
+```bash
+az group delete --name rg-lab02-auvy
+az group exists --name rg-lab02-auvy   # returns false once deleted
+```
+ 
+Finally, delete the local copy of `key-lab02.pem` if you no longer need it. Never commit a private key to GitHub.
+ 
+## Lessons Learned
+ 
+- **No public IP is a strong first layer.** `vm-db-01` can't be reached directly from the internet because it has no public address.
+- **An Allow rule doesn't block anything else.** Every NSG includes a default rule, `AllowVnetInBound` (priority 65000), that permits traffic from anywhere in the virtual network. My `Allow-Web-Subnet` rule documents the intended access, but limiting access to the web subnet also requires a Deny rule.
+- **Rule order matters.** Azure checks rules from the lowest priority number to the highest and stops at the first match.
+
+## Possible Improvements
+ 
+### 1. Allow only the web subnet
+ 
+Add this inbound rule to `vm-db-01-nsg`, keeping `Allow-Web-Subnet` at priority 100:
+ 
+| Setting | Value |
+|---|---|
+| Source | Any |
+| Source port ranges | `*` |
+| Destination | Any |
+| Destination port ranges | `*` |
+| Protocol | Any |
+| Action | Deny |
+| Priority | `200` |
+| Name | `Deny-All-Other-Inbound` |
+ 
+To verify it, ping `10.0.2.4` from `vm-web-01` again. Then use **Network Watcher > IP flow verify** to test inbound TCP port 22 on `vm-db-01` from an address outside the web subnet, such as `10.0.3.4`. The result should be **Access denied**.
+ 
+### 2. Restrict SSH on the web server
+ 
+Change the source of the SSH (22) rule on `vm-web-01` from **Any** to your own public IP address. Leave HTTP (80) open for web visitors.
+ 
+### 6. Automate the deployment
+ 
+Define the environment in Terraform so it can be rebuilt and removed consistently.
+ 
