@@ -179,7 +179,7 @@ To verify it, ping `10.0.2.4` from `vm-web-01` again. Then use **Network Watcher
  
 Change the source of the SSH (22) rule on `vm-web-01` from **Any** to your own public IP address. Leave HTTP (80) open for web visitors.
  
-### 6. Automate the deployment
+### 3. Automate the deployment
  
 Define the environment in Terraform so it can be rebuilt and removed consistently.
  
