@@ -2,7 +2,7 @@
 
 ## Overview
 
-In this lab, I built a classic IaaS architecture in Azure. I created a virtual network with two subnets: a public subnet for a web server and a private subnet for a database server. I then used a Network Security Group (NSG) to make sure the database server could only be reached from the web subnet, and I confirmed that the two servers could communicate.
+In this lab, I built a classic IaaS architecture in Azure. I created a virtual network with two subnets: a public subnet for a web server and a private subnet for a database server. I then used a Network Security Group (NSG) to explicitly allow the database server to be reached from the web subnet, and I confirmed that the two servers could communicate.
 
 **Skills demonstrated**
 
